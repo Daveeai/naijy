@@ -1,3 +1,12 @@
+// ── VISITOR COUNTER (loads naijy-analytics.js on every platform page) ──
+(function () {
+  if (document.querySelector('script[src*="naijy-analytics.js"]')) return;
+  var a = document.createElement("script");
+  a.src = "naijy-analytics.js";
+  a.defer = true;
+  document.head.appendChild(a);
+})();
+
 // ============================================================
 //  NAIJY NETWORK NAV — naijy-nav.js
 //  Load this file in every live platform HTML page.

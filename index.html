@@ -490,11 +490,8 @@
           Founder Menu <span class="arrow">▼</span>
         </a>
         <ul class="dropdown-menu">
-          <li><a href="#">Founders Message</a></li>
           <li><a href="vision.html">Vision</a></li>
-          <li><a href="#">Team</a></li>
-          <li><a href="#">Projects</a></li>
-          <li><a href="#">Contact</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ul>
       </li>
     </ul>
@@ -774,7 +771,33 @@
           <div style="width:64px; height:64px; border-radius:50%; background:#1f5e43; opacity:0.55;"></div>
           <div style="width:64px; height:64px; border-radius:50%; background:#c8922a; display:flex; align-items:center; justify-content:center; font-size:32px; font-weight:800; color:#fff; opacity:1;">+</div>
         </div>
-        <p style="margin-top:24px; font-size:13px; color:#6b8070;">For Newer platforms. <a href="#" style="color:#1f5e43; font-weight:700; text-decoration:none;">Stay updated →</a></p>
+        <p style="margin-top:24px; font-size:13px; color:#6b8070;">For Newer platforms. <a href="#contact" style="color:#1f5e43; font-weight:700; text-decoration:none;">Stay updated →</a></p>
+      </section>
+
+
+      <!-- CONTACT / STAY IN TOUCH -->
+      <section id="contact" style="padding:44px 20px 50px; background:linear-gradient(135deg,#e8f5ee 0%,#fdf3dc 100%); border-top:4px solid #c8922a;">
+        <div style="max-width:520px; margin:0 auto;">
+          <h2 style="font-size:24px; font-weight:800; color:#1a2e23; margin-bottom:6px; text-align:center;">Talk to Naijy</h2>
+          <p style="font-size:14px; color:#3d5a49; margin-bottom:22px; text-align:center;">Want updates, want to partner, or have a question? Leave your details and we will reach out to you.</p>
+          <div id="contact-form" style="background:#ffffff; border:1px solid #d4e4da; border-radius:12px; padding:20px; box-shadow:0 2px 10px rgba(31,94,67,0.08);">
+            <label style="display:block; font-size:13px; font-weight:700; color:#1a2e23; margin-bottom:4px;">I want to</label>
+            <select id="ct-kind" style="width:100%; padding:10px; border:1px solid #c9dccf; border-radius:8px; margin-bottom:12px; font-size:14px; background:#fff; color:#1a2e23;">
+              <option value="updates">Get updates when new platforms go live</option>
+              <option value="partner">Partner with Naijy</option>
+              <option value="question">Ask a question</option>
+            </select>
+            <label style="display:block; font-size:13px; font-weight:700; color:#1a2e23; margin-bottom:4px;">Your name</label>
+            <input id="ct-name" type="text" maxlength="120" style="width:100%; padding:10px; border:1px solid #c9dccf; border-radius:8px; margin-bottom:12px; font-size:14px; background:#fff; color:#1a2e23; box-sizing:border-box;">
+            <label style="display:block; font-size:13px; font-weight:700; color:#1a2e23; margin-bottom:4px;">Your email or WhatsApp number *</label>
+            <input id="ct-contact" type="text" maxlength="200" style="width:100%; padding:10px; border:1px solid #c9dccf; border-radius:8px; margin-bottom:12px; font-size:14px; background:#fff; color:#1a2e23; box-sizing:border-box;">
+            <label style="display:block; font-size:13px; font-weight:700; color:#1a2e23; margin-bottom:4px;">Message (optional)</label>
+            <textarea id="ct-message" rows="3" maxlength="2000" style="width:100%; padding:10px; border:1px solid #c9dccf; border-radius:8px; margin-bottom:12px; font-size:14px; background:#fff; color:#1a2e23; box-sizing:border-box; font-family:inherit;"></textarea>
+            <input id="ct-website" type="text" tabindex="-1" autocomplete="off" style="position:absolute; left:-9999px; height:0; width:0; opacity:0;" aria-hidden="true">
+            <button type="button" onclick="submitContact()" style="width:100%; padding:13px; background:#1f5e43; color:#ffffff; border:none; border-radius:8px; font-size:15px; font-weight:800; cursor:pointer;">Send</button>
+            <p id="ct-status" style="font-size:13px; margin-top:10px; text-align:center; min-height:18px; color:#1f5e43;"></p>
+          </div>
+        </div>
       </section>
 
     </div><!-- end main-wrapper -->
@@ -809,39 +832,6 @@
           <li><a href="#about">About Naijy</a></li>
         </ul>
       </div>
-      <div class="sidebar-book">
-        <h4>📚 Our Books</h4>
-        <div class="book-item" style="margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid #d4e4da;">
-          <img src="images/book1.jpg" alt="Book 1" style="width:100%;border-radius:6px;margin-bottom:8px;">
-          <p style="font-size:13px;font-weight:700;color:#1a2e23;margin-bottom:4px;">The Digital Future of Nigeria</p>
-          <p style="font-size:11px;color:#6b8070;margin-bottom:8px;">By Davidwise</p>
-          <a href="#" class="book-btn">View Book</a>
-        </div>
-        <div class="book-item" style="margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid #d4e4da;">
-          <img src="images/book2.jpg" alt="Book 2" style="width:100%;border-radius:6px;margin-bottom:8px;background:#e8f5ee;min-height:80px;">
-          <p style="font-size:13px;font-weight:700;color:#1a2e23;margin-bottom:4px;">Coming Soon</p>
-          <p style="font-size:11px;color:#6b8070;margin-bottom:8px;">New Title</p>
-          <a href="#" class="book-btn" style="opacity:0.5;pointer-events:none;">Coming Soon</a>
-        </div>
-        <div class="book-item" style="margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid #d4e4da;">
-          <img src="images/book3.jpg" alt="Book 3" style="width:100%;border-radius:6px;margin-bottom:8px;background:#e8f5ee;min-height:80px;">
-          <p style="font-size:13px;font-weight:700;color:#1a2e23;margin-bottom:4px;">Coming Soon</p>
-          <p style="font-size:11px;color:#6b8070;margin-bottom:8px;">New Title</p>
-          <a href="#" class="book-btn" style="opacity:0.5;pointer-events:none;">Coming Soon</a>
-        </div>
-        <div class="book-item" style="margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid #d4e4da;">
-          <img src="images/book4.jpg" alt="Book 4" style="width:100%;border-radius:6px;margin-bottom:8px;background:#e8f5ee;min-height:80px;">
-          <p style="font-size:13px;font-weight:700;color:#1a2e23;margin-bottom:4px;">Coming Soon</p>
-          <p style="font-size:11px;color:#6b8070;margin-bottom:8px;">New Title</p>
-          <a href="#" class="book-btn" style="opacity:0.5;pointer-events:none;">Coming Soon</a>
-        </div>
-        <div class="book-item">
-          <img src="images/book5.jpg" alt="Book 5" style="width:100%;border-radius:6px;margin-bottom:8px;background:#e8f5ee;min-height:80px;">
-          <p style="font-size:13px;font-weight:700;color:#1a2e23;margin-bottom:4px;">Coming Soon</p>
-          <p style="font-size:11px;color:#6b8070;margin-bottom:8px;">New Title</p>
-          <a href="#" class="book-btn" style="opacity:0.5;pointer-events:none;">Coming Soon</a>
-        </div>
-      </div>
     </aside>
 
   </div><!-- end main-layout -->
@@ -865,7 +855,7 @@
         <a href="#">Copy Link</a>
         <a href="#">Email</a>
       </div>
-      <p class="footer-copy">© 2026 Naijy Digital Infrastructure. All rights reserved.</p>
+      <p class="footer-copy">Naijy — a business of Youyesye Ltd. © 2026. All rights reserved.</p>
     </div>
   </footer>
 
@@ -1053,5 +1043,40 @@
   })();
   </script>
 
+
+  <script>
+    function submitContact(){
+      var st = document.getElementById("ct-status");
+      var contact = (document.getElementById("ct-contact").value||"").trim();
+      if (document.getElementById("ct-website").value) { return; } // spam trap
+      if (!contact) { st.style.color="#b3261e"; st.innerText="Please enter your email or WhatsApp number."; return; }
+      st.style.color="#1f5e43"; st.innerText="Sending...";
+      fetch("https://klrbowhzkaojkqsbtoeu.supabase.co/rest/v1/site_messages", {
+        method:"POST",
+        headers:{
+          "apikey":"sb_publishable_1weF_9aByeMEVFKHOZFdqg_bA5anAhm",
+          "Authorization":"Bearer sb_publishable_1weF_9aByeMEVFKHOZFdqg_bA5anAhm",
+          "Content-Type":"application/json",
+          "Prefer":"return=minimal"
+        },
+        body: JSON.stringify({
+          kind: document.getElementById("ct-kind").value,
+          name: (document.getElementById("ct-name").value||"").trim().slice(0,120),
+          contact: contact.slice(0,200),
+          message: (document.getElementById("ct-message").value||"").trim().slice(0,2000),
+          page: "home"
+        })
+      }).then(function(r){
+        if (r.ok) {
+          st.style.color="#1f5e43";
+          st.innerText="Thank you. We have your details and will reach out soon.";
+          document.getElementById("ct-name").value="";
+          document.getElementById("ct-contact").value="";
+          document.getElementById("ct-message").value="";
+        } else { st.style.color="#b3261e"; st.innerText="Could not send. Please try again."; }
+      }).catch(function(){ st.style.color="#b3261e"; st.innerText="Could not send. Please check your connection."; });
+    }
+  </script>
+  <script src="naijy-analytics.js" defer></script>
 </body>
 </html>
