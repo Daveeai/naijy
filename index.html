@@ -475,6 +475,33 @@
     .wcyd-grid { grid-template-columns: 1fr; }
   }
   </style>
+
+  <style>
+    /* ===== Naijy share bars (3 places) ===== */
+    .nj-share-band { padding: 26px 16px; text-align: center; }
+    .nj-share-band.band-one { background: linear-gradient(135deg, #fdf3dc 0%, #e8f5ee 100%); border-top: 3px solid #c8922a; border-bottom: 1px solid #d4e4da; }
+    .nj-share-band.band-two { background: linear-gradient(135deg, #e3f1fb 0%, #eaf6ec 100%); border-top: 1px solid #d4e4da; border-bottom: 3px solid #1f5e43; }
+    .nj-share-band h3 { font-size: 18px; font-weight: 800; color: #1a2e23; margin: 0 0 4px; }
+    .nj-share-band p { font-size: 13px; color: #3d5a49; margin: 0 0 14px; }
+    .nj-share { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; }
+    .nj-share .nj-label { font-size: 13px; font-weight: 700; color: #1a2e23; margin-right: 4px; }
+    .nj-share[data-theme="dark"] .nj-label { color: #e8f5ee; }
+    .nj-share .nj-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 9px 15px; border-radius: 999px; border: 1px solid rgba(0,0,0,0.08);
+      font-family: inherit; font-size: 13px; font-weight: 700; line-height: 1.2;
+      color: #ffffff !important; text-decoration: none !important; cursor: pointer;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+    }
+    .nj-share .nj-btn:hover { opacity: 0.88; transform: translateY(-1px); }
+    .nj-share .nj-btn.fb { background: #1877F2; }
+    .nj-share .nj-btn.wa { background: #1fa855; }
+    .nj-share .nj-btn.xx { background: #14171a; border-color: #8a8f94; }
+    .nj-share .nj-btn.tg { background: #229ED9; }
+    .nj-share .nj-btn.li { background: #0A66C2; }
+    .nj-share .nj-btn.em { background: #b07d1c; }
+    .nj-share .nj-btn.cp { background: #1f5e43; border-color: #a8d5b9; }
+  </style>
 </head>
 <body>
 
@@ -580,6 +607,14 @@
 
   </div>
   <!-- end naijy-hero -->
+
+  <!-- SHARE BAR 1 (under the hero) -->
+  <section class="nj-share-band band-one">
+    <h3>Know someone who needs this? Share Naijy.</h3>
+    <p>One tap sends it to a friend, a family group or your whole community.</p>
+    <div class="nj-share"></div>
+  </section>
+
 
   <!-- ============================================================
        WHAT CAN YOU DO ON NAIJY — Action Cards Section
@@ -690,6 +725,13 @@
   </section>
 
 
+
+  <!-- SHARE BAR 2 (after the action cards) -->
+  <section class="nj-share-band band-two">
+    <h3>Found something useful? Pass it on.</h3>
+    <p>The more Nigerians who use Naijy, the more it can do for everyone.</p>
+    <div class="nj-share"></div>
+  </section>
 
   <!-- xxxx BLOCK 3 — MAIN LAYOUT xxxx -->
   <div class="main-layout">
@@ -820,14 +862,7 @@
       <p class="footer-tagline">
         A Unified national and global digital infrastructure · Naijy · LessBlues · Yankey · Samba · and more
       </p>
-      <div class="footer-share">
-        <span>Share:</span>
-        <a href="https://wa.me/?text=Naijy%20%E2%80%94%20Nigeria%27s%20National%20Digital%20Engine%20https%3A%2F%2Fnaijy.ng" target="_blank" rel="noopener">WhatsApp</a>
-        <a href="#" onclick="copyNaijyLink(event)">Copy Link</a>
-        <a href="mailto:?subject=Naijy%20%E2%80%94%20Nigeria%27s%20National%20Digital%20Engine&body=Have%20a%20look%3A%20https%3A%2F%2Fnaijy.ng">Email</a>
-        <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fnaijy.ng" target="_blank" rel="noopener">Facebook</a>
-        <a href="https://twitter.com/intent/tweet?text=Naijy%20%E2%80%94%20Nigeria%27s%20National%20Digital%20Engine&url=https%3A%2F%2Fnaijy.ng" target="_blank" rel="noopener">X</a>
-      </div>
+      <div class="nj-share" data-theme="dark"></div>
       <p class="footer-copy">Naijy — a business of Youyesye Ltd. © 2026. All rights reserved.</p>
     </div>
   </footer>
@@ -1052,18 +1087,49 @@
   </script>
   <script src="naijy-analytics.js" defer></script>
 
+
   <script>
-    function copyNaijyLink(ev){
-      if (ev) ev.preventDefault();
-      var url = "https://naijy.ng";
+  // Builds the same 7 share buttons in all three share bars.
+  (function () {
+    var PAGE  = "https://naijy.ng/";
+    var TEXT  = "Naijy \u2014 Nigeria's National Digital Engine. 117 platforms for services, communities and opportunity.";
+    var SUBJ  = "Naijy \u2014 Nigeria's National Digital Engine";
+    var e = encodeURIComponent;
+    var links = [
+      { cls: "fb", label: "Facebook", href: "https://www.facebook.com/sharer/sharer.php?u=" + e(PAGE) },
+      { cls: "wa", label: "WhatsApp", href: "https://wa.me/?text=" + e(TEXT + " " + PAGE) },
+      { cls: "xx", label: "X",        href: "https://twitter.com/intent/tweet?text=" + e(TEXT) + "&url=" + e(PAGE) },
+      { cls: "tg", label: "Telegram", href: "https://t.me/share/url?url=" + e(PAGE) + "&text=" + e(TEXT) },
+      { cls: "li", label: "LinkedIn", href: "https://www.linkedin.com/sharing/share-offsite/?url=" + e(PAGE) },
+      { cls: "em", label: "\u2709 Email", href: "mailto:?subject=" + e(SUBJ) + "&body=" + e(TEXT + "\n\n" + PAGE) }
+    ];
+    function copyLink() {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(function(){ alert("Link copied: " + url); });
+        navigator.clipboard.writeText(PAGE).then(function () { alert("Link copied: " + PAGE); });
       } else {
-        var t = document.createElement("input"); t.value = url; document.body.appendChild(t);
-        t.select(); try { document.execCommand("copy"); alert("Link copied: " + url); } catch(e) { alert(url); }
+        var t = document.createElement("input"); t.value = PAGE; document.body.appendChild(t); t.select();
+        try { document.execCommand("copy"); alert("Link copied: " + PAGE); } catch (err) { alert(PAGE); }
         document.body.removeChild(t);
       }
     }
+    var bars = document.querySelectorAll(".nj-share");
+    for (var i = 0; i < bars.length; i++) {
+      var bar = bars[i];
+      var lab = document.createElement("span");
+      lab.className = "nj-label"; lab.textContent = "Share:";
+      bar.appendChild(lab);
+      links.forEach(function (l) {
+        var a = document.createElement("a");
+        a.className = "nj-btn " + l.cls; a.href = l.href; a.textContent = l.label;
+        if (l.href.indexOf("http") === 0) { a.target = "_blank"; a.rel = "noopener"; }
+        bar.appendChild(a);
+      });
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "nj-btn cp"; b.textContent = "\uD83D\uDD17 Copy Link";
+      b.onclick = copyLink;
+      bar.appendChild(b);
+    }
+  })();
   </script>
 </body>
 </html>
