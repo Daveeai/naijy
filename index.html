@@ -17,7 +17,7 @@
      NAIJY DYNAMIC HERO — injected styles
   ============================================================ */
   .naijy-hero {
-    background: #050d08;
+    background: #0c1b47;
     min-height: 92vh;
     display: flex;
     flex-direction: column;
@@ -32,8 +32,8 @@
     position: absolute;
     inset: 0;
     background-image:
-      linear-gradient(rgba(31,94,67,0.08) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(31,94,67,0.08) 1px, transparent 1px);
+      linear-gradient(rgba(8,68,37,0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(8,68,37,0.08) 1px, transparent 1px);
     background-size: 40px 40px;
     animation: gridMove 20s linear infinite;
   }
@@ -51,7 +51,7 @@
   .pulse-ring {
     position: absolute; inset: 0;
     border-radius: 50%;
-    border: 2px solid rgba(31,94,67,0.3);
+    border: 2px solid rgba(8,68,37,0.3);
     animation: pulseRing 3s ease-out infinite;
   }
   .pulse-ring:nth-child(2) { animation-delay: 1s; }
@@ -65,14 +65,14 @@
     top: 50%; left: 50%;
     transform: translate(-50%, -50%);
     width: 16px; height: 16px;
-    background: #7fd9a8;
+    background: #9ccb8f;
     border-radius: 50%;
-    box-shadow: 0 0 20px #7fd9a8, 0 0 40px rgba(127,217,168,0.4);
+    box-shadow: 0 0 20px #9ccb8f, 0 0 40px rgba(156,203,143,0.4);
     animation: dotGlow 2s ease-in-out infinite;
   }
   @keyframes dotGlow {
-    0%,100% { box-shadow: 0 0 20px #7fd9a8, 0 0 40px rgba(127,217,168,0.4); }
-    50%      { box-shadow: 0 0 40px #7fd9a8, 0 0 80px rgba(127,217,168,0.6); }
+    0%,100% { box-shadow: 0 0 20px #9ccb8f, 0 0 40px rgba(156,203,143,0.4); }
+    50%      { box-shadow: 0 0 40px #9ccb8f, 0 0 80px rgba(156,203,143,0.6); }
   }
   .hero-inner {
     position: relative;
@@ -85,20 +85,20 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: rgba(31,94,67,0.3);
-    border: 1px solid rgba(127,217,168,0.4);
+    background: rgba(8,68,37,0.3);
+    border: 1px solid rgba(156,203,143,0.4);
     border-radius: 20px;
     padding: 6px 18px;
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #7fd9a8;
+    color: #9ccb8f;
     margin-bottom: 22px;
   }
   .badge-dot {
     width: 7px; height: 7px;
-    background: #7fd9a8;
+    background: #9ccb8f;
     border-radius: 50%;
     animation: dotGlow 1.5s ease-in-out infinite;
   }
@@ -111,12 +111,12 @@
     letter-spacing: -0.03em;
     font-family: Arial, sans-serif;
   }
-  .hero-title .ht-ng  { color: #7fd9a8; }
-  .hero-title .ht-dot { color: #f0c040; }
+  .hero-title .ht-ng  { color: #9ccb8f; }
+  .hero-title .ht-dot { color: #c5e3b5; }
   .hero-tagline {
     font-size: 17px;
     font-weight: 800;
-    color: #f0c040;
+    color: #c5e3b5;
     margin-bottom: 12px;
     letter-spacing: 0.02em;
   }
@@ -169,7 +169,7 @@
   }
   .act-dot {
     width: 8px; height: 8px;
-    background: #7fd9a8;
+    background: #9ccb8f;
     border-radius: 50%;
     flex-shrink: 0;
     animation: dotGlow 1.5s ease-in-out infinite;
@@ -182,7 +182,7 @@
     font-family: Arial, sans-serif;
     transition: opacity 0.4s;
   }
-  .act-text strong { color: #7fd9a8; }
+  .act-text strong { color: #9ccb8f; }
   .act-time {
     font-size: 11px;
     color: rgba(255,255,255,0.3);
@@ -198,7 +198,7 @@
   }
   .hbtn-primary {
     padding: 14px 30px;
-    background: #1f5e43;
+    background: #2f7a35;
     color: #fff;
     border: none;
     border-radius: 10px;
@@ -210,10 +210,10 @@
     align-items: center;
     gap: 8px;
     transition: all 0.18s;
-    box-shadow: 0 4px 20px rgba(31,94,67,0.5);
+    box-shadow: 0 4px 20px rgba(47,122,53,0.5);
     font-family: Arial, sans-serif;
   }
-  .hbtn-primary:hover { background: #2e7d5a; transform: translateY(-2px); }
+  .hbtn-primary:hover { background: #3f9144; transform: translateY(-2px); }
   .hbtn-secondary {
     padding: 14px 30px;
     background: transparent;
@@ -230,7 +230,7 @@
     transition: all 0.18s;
     font-family: Arial, sans-serif;
   }
-  .hbtn-secondary:hover { border-color: #7fd9a8; color: #7fd9a8; }
+  .hbtn-secondary:hover { border-color: #9ccb8f; color: #9ccb8f; }
 
   /* TICKER */
   .ticker-wrap {
@@ -249,8 +249,8 @@
     width: 80px;
     z-index: 2;
   }
-  .ticker-wrap::before { left: 0; background: linear-gradient(90deg, #050d08, transparent); }
-  .ticker-wrap::after  { right: 0; background: linear-gradient(-90deg, #050d08, transparent); }
+  .ticker-wrap::before { left: 0; background: linear-gradient(90deg, #0c1b47, transparent); }
+  .ticker-wrap::after  { right: 0; background: linear-gradient(-90deg, #0c1b47, transparent); }
   .ticker-track {
     display: flex;
     animation: tickerScroll 70s linear infinite;
@@ -273,7 +273,7 @@
     border-right: 1px solid rgba(255,255,255,0.06);
     font-family: Arial, sans-serif;
   }
-  .ticker-item.t-live { color: #7fd9a8; }
+  .ticker-item.t-live { color: #9ccb8f; }
   .ticker-item.t-live::after { content: " 🟢"; font-size: 8px; }
 
   /* SECTORS */
@@ -288,8 +288,8 @@
   }
   .sector-tag {
     padding: 6px 14px;
-    background: rgba(31,94,67,0.2);
-    border: 1px solid rgba(31,94,67,0.4);
+    background: rgba(8,68,37,0.2);
+    border: 1px solid rgba(8,68,37,0.4);
     border-radius: 20px;
     font-size: 12px;
     font-weight: 700;
@@ -300,9 +300,9 @@
     font-family: Arial, sans-serif;
   }
   .sector-tag:hover {
-    background: rgba(31,94,67,0.5);
-    color: #7fd9a8;
-    border-color: #7fd9a8;
+    background: rgba(8,68,37,0.5);
+    color: #9ccb8f;
+    border-color: #9ccb8f;
   }
 
   .scroll-hint {
@@ -355,14 +355,14 @@
     font-weight: 900;
     text-transform: uppercase;
     letter-spacing: 0.14em;
-    color: #c8922a;
+    color: #5b9553;
     text-align: center;
     margin-bottom: 10px;
   }
   .wcyd-title {
     font-size: 30px;
     font-weight: 900;
-    color: #1a2e23;
+    color: #102356;
     text-align: center;
     margin-bottom: 12px;
     line-height: 1.2;
@@ -385,7 +385,7 @@
     border-radius: 14px;
     padding: 24px 22px;
     box-shadow: 0 2px 12px rgba(0,0,0,0.06);
-    border-left: 4px solid #1f5e43;
+    border-left: 4px solid #084425;
     transition: all 0.2s;
     text-decoration: none;
     display: block;
@@ -394,7 +394,7 @@
   }
   .wcyd-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 10px 28px rgba(31,94,67,0.16);
+    box-shadow: 0 10px 28px rgba(8,68,37,0.16);
   }
   .wcyd-card .wcyd-emoji {
     font-size: 34px;
@@ -406,13 +406,13 @@
     font-weight: 900;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    color: #c8922a;
+    color: #5b9553;
     margin-bottom: 6px;
   }
   .wcyd-card .wcyd-headline {
     font-size: 17px;
     font-weight: 800;
-    color: #1a2e23;
+    color: #102356;
     margin-bottom: 8px;
     line-height: 1.3;
   }
@@ -428,7 +428,7 @@
     gap: 6px;
     font-size: 12px;
     font-weight: 800;
-    color: #1f5e43;
+    color: #084425;
   }
   .wcyd-card .wcyd-arrow {
     transition: transform 0.2s;
@@ -444,7 +444,7 @@
     right: 16px;
     font-size: 10px;
     font-weight: 900;
-    color: #1f5e43;
+    color: #084425;
     background: #e8f5ee;
     padding: 3px 9px;
     border-radius: 20px;
@@ -458,7 +458,7 @@
     align-items: center;
     gap: 8px;
     padding: 14px 30px;
-    background: #1f5e43;
+    background: #084425;
     color: #fff;
     border-radius: 10px;
     font-size: 14px;
@@ -467,7 +467,7 @@
     transition: all 0.18s;
   }
   .wcyd-footer-btn:hover {
-    background: #2e7d5a;
+    background: #2f7a35;
     transform: translateY(-2px);
   }
   @media (max-width: 600px) {
@@ -479,12 +479,12 @@
   <style>
     /* ===== Naijy share bars (3 places) ===== */
     .nj-share-band { padding: 26px 16px; text-align: center; }
-    .nj-share-band.band-one { background: linear-gradient(135deg, #fdf3dc 0%, #e8f5ee 100%); border-top: 3px solid #c8922a; border-bottom: 1px solid #d4e4da; }
-    .nj-share-band.band-two { background: linear-gradient(135deg, #e3f1fb 0%, #eaf6ec 100%); border-top: 1px solid #d4e4da; border-bottom: 3px solid #1f5e43; }
-    .nj-share-band h3 { font-size: 18px; font-weight: 800; color: #1a2e23; margin: 0 0 4px; }
-    .nj-share-band p { font-size: 13px; color: #3d5a49; margin: 0 0 14px; }
+    .nj-share-band.band-one { background: linear-gradient(135deg, #e6ebf6 0%, #e6f1e4 100%); border-top: 3px solid #5b9553; border-bottom: 1px solid #cfd8ec; }
+    .nj-share-band.band-two { background: linear-gradient(135deg, #e6f1e4 0%, #e6ebf6 100%); border-top: 1px solid #cfd8ec; border-bottom: 3px solid #102356; }
+    .nj-share-band h3 { font-size: 18px; font-weight: 800; color: #102356; margin: 0 0 4px; }
+    .nj-share-band p { font-size: 13px; color: #34415f; margin: 0 0 14px; }
     .nj-share { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; }
-    .nj-share .nj-label { font-size: 13px; font-weight: 700; color: #1a2e23; margin-right: 4px; }
+    .nj-share .nj-label { font-size: 13px; font-weight: 700; color: #102356; margin-right: 4px; }
     .nj-share[data-theme="dark"] .nj-label { color: #e8f5ee; }
     .nj-share .nj-btn {
       display: inline-flex; align-items: center; gap: 6px;
@@ -499,8 +499,59 @@
     .nj-share .nj-btn.xx { background: #14171a; border-color: #8a8f94; }
     .nj-share .nj-btn.tg { background: #229ED9; }
     .nj-share .nj-btn.li { background: #0A66C2; }
-    .nj-share .nj-btn.em { background: #b07d1c; }
-    .nj-share .nj-btn.cp { background: #1f5e43; border-color: #a8d5b9; }
+    .nj-share .nj-btn.em { background: #2f6b34; }
+    .nj-share .nj-btn.cp { background: #084425; border-color: #a8d5b9; }
+  </style>
+
+  <style>
+    /* ===== Featured sites + Partners (Naijy logo colours) ===== */
+    #featured { padding: 40px 16px 44px; background: linear-gradient(135deg, #e6ebf6 0%, #e6f1e4 100%); border-top: 4px solid #5b9553; }
+    #featured .fs-head { text-align: center; max-width: 640px; margin: 0 auto 22px; }
+    #featured .fs-head h2 { font-size: 26px; font-weight: 800; color: #102356; margin: 0 0 6px; }
+    #featured .fs-head p { font-size: 14px; color: #34415f; margin: 0; line-height: 1.5; }
+    #partners { padding: 38px 16px 44px; background: linear-gradient(135deg, #e6f1e4 0%, #e6ebf6 100%); border-top: 1px solid #cfd8ec; border-bottom: 4px solid #102356; text-align: center; }
+    #partners h2 { font-size: 24px; font-weight: 800; color: #102356; margin: 0 0 6px; }
+    #partners p { font-size: 14px; color: #34415f; max-width: 560px; margin: 0 auto 18px; line-height: 1.5; }
+    .np-slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: 760px; margin: 0 auto 20px; }
+    @media (max-width: 640px) { .np-slots { grid-template-columns: repeat(2, 1fr); } }
+    .np-slot { display: flex; align-items: center; justify-content: center; height: 84px; border: 2px dashed #7f96c9; border-radius: 12px; background: #ffffff; color: #102356; font-size: 13px; font-weight: 700; text-decoration: none; }
+    .np-slot:hover { border-color: #084425; color: #084425; }
+    .np-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .np-btn { display: inline-block; padding: 12px 22px; border-radius: 999px; font-size: 14px; font-weight: 800; text-decoration: none; color: #ffffff !important; }
+    .np-btn.one { background: #102356; }
+    .np-btn.two { background: #084425; }
+    .np-btn:hover { opacity: 0.9; }
+    .primary-nav .nav-brand img { height: 34px; width: auto; display: block; }
+  </style>
+
+  <style>
+    /* ===== Problems Naijy solves + How I Earn ===== */
+    .ps-card { background: linear-gradient(135deg, #fff1c9 0%, #e6f1e4 100%); border: 1px solid #d9cfa0; }
+    .ps-card h3 { color: #102356; }
+    .ps-list { list-style: none; margin: 0; padding: 0; }
+    .ps-list li { margin: 0 0 9px; padding-left: 16px; position: relative; font-size: 13.5px; line-height: 1.4; }
+    .ps-list li:before { content: ""; position: absolute; left: 0; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: #5b9553; }
+    .ps-list a { color: #102356; text-decoration: none; }
+    .ps-list a:hover { color: #084425; text-decoration: underline; }
+    .he-section { background: linear-gradient(135deg, #e6ebf6 0%, #e6f1e4 100%); border-top: 4px solid #5b9553; padding: 40px 16px 44px; }
+    .he-wrap { max-width: 860px; margin: 0 auto; }
+    .he-section h2 { margin: 0 0 6px; font-size: 26px; color: #102356; text-align: center; }
+    .he-lead { margin: 0 0 20px; font-size: 15px; color: #34415f; text-align: center; line-height: 1.5; }
+    .he-stages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
+    @media (max-width: 720px) { .he-stages { grid-template-columns: repeat(2, 1fr); } }
+    .he-stage { background: #ffffff; border: 1px solid #cfd8ec; border-top: 5px solid #b9c5e2; border-radius: 12px; padding: 12px; font-size: 13px; position: relative; }
+    .he-stage.now { border-top-color: #5b9553; box-shadow: 0 3px 12px rgba(8,68,37,.25); }
+    .he-stage b { display: block; color: #102356; font-size: 15px; }
+    .he-stage small { display: block; color: #34415f; margin-bottom: 6px; }
+    .he-stage p { margin: 0; color: #16233f; line-height: 1.4; }
+    .he-stage em { display: inline-block; margin-top: 8px; background: #084425; color: #ffffff; font-style: normal; font-weight: 700; font-size: 11px; padding: 3px 10px; border-radius: 999px; }
+    .he-n { position: absolute; top: 8px; right: 10px; font-weight: 800; color: #b9c5e2; font-size: 20px; }
+    .he-d { background: #ffffff; border: 1px solid #cfd8ec; border-radius: 12px; margin-bottom: 8px; padding: 0 14px; }
+    .he-d summary { cursor: pointer; font-weight: 700; color: #102356; padding: 13px 0; font-size: 15px; }
+    .he-d p, .he-d ul { margin: 0 0 14px; font-size: 14px; line-height: 1.55; color: #16233f; }
+    .he-d ul { padding-left: 20px; }
+    .he-d li { margin-bottom: 5px; }
+    .he-d a { color: #084425; font-weight: 700; }
   </style>
 </head>
 <body>
@@ -508,16 +559,20 @@
   <!-- xxxx BLOCK 5 — NAVIGATION (moved to top, sticky) xxxx -->
   <nav class="primary-nav">
     <ul>
+      <li class="nav-brand"><a href="index.html" aria-label="Naijy home"><img src="logo-clear.png" alt="Naijy"></a></li>
       <li><a href="index.html">Home</a></li>
       <li><a href="directory.html">Platforms</a></li>
+      <li><a href="#featured">Featured Sites</a></li>
       <li><a href="#about">About Naijy</a></li>
       <li><a href="partner.html">Partner With Us</a></li>
+      <li><a href="workspace.html">My Workspace</a></li>
       <li class="dropdown">
         <a href="#" class="dropdown-toggle">
           Founder Menu <span class="arrow">▼</span>
         </a>
         <ul class="dropdown-menu">
           <li><a href="vision.html">Vision</a></li>
+          <li><a href="#how-i-earn">How I Earn</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </li>
@@ -795,26 +850,27 @@
       </section>
 
       <!-- CONTACT / STAY IN TOUCH -->
-      <section id="contact" style="padding:44px 20px 50px; background:linear-gradient(135deg,#e8f5ee 0%,#fdf3dc 100%); border-top:4px solid #c8922a;">
+      <section id="contact" style="padding:44px 20px 50px; background:linear-gradient(135deg,#e6f1e4 0%,#e6ebf6 100%); border-top:4px solid #5b9553;">
         <div style="max-width:520px; margin:0 auto;">
-          <h2 style="font-size:24px; font-weight:800; color:#1a2e23; margin-bottom:6px; text-align:center;">Talk to Naijy</h2>
+          <h2 style="font-size:24px; font-weight:800; color:#102356; margin-bottom:6px; text-align:center;">Talk to Naijy</h2>
           <p style="font-size:14px; color:#3d5a49; margin-bottom:22px; text-align:center;">Want updates, want to partner, or have a question? Leave your details and we will reach out to you.</p>
-          <div id="contact-form" style="background:#ffffff; border:1px solid #d4e4da; border-radius:12px; padding:20px; box-shadow:0 2px 10px rgba(31,94,67,0.08);">
-            <label style="display:block; font-size:13px; font-weight:700; color:#1a2e23; margin-bottom:4px;">I want to</label>
-            <select id="ct-kind" style="width:100%; padding:10px; border:1px solid #c9dccf; border-radius:8px; margin-bottom:12px; font-size:14px; background:#fff; color:#1a2e23;">
+          <p style="font-size:14px; color:#102356; margin:-10px 0 18px; text-align:center;">Prefer email? Write to <a href="mailto:digvessel@gmail.com" style="color:#084425; font-weight:700;">digvessel@gmail.com</a>. Founding partners can use the same address.</p>
+          <div id="contact-form" style="background:#ffffff; border:1px solid #d4e4da; border-radius:12px; padding:20px; box-shadow:0 2px 10px rgba(8,68,37,0.08);">
+            <label style="display:block; font-size:13px; font-weight:700; color:#102356; margin-bottom:4px;">I want to</label>
+            <select id="ct-kind" style="width:100%; padding:10px; border:1px solid #c9dccf; border-radius:8px; margin-bottom:12px; font-size:14px; background:#fff; color:#102356;">
               <option value="updates">Get updates when new platforms go live</option>
               <option value="partner">Partner with Naijy</option>
               <option value="question">Ask a question</option>
             </select>
-            <label style="display:block; font-size:13px; font-weight:700; color:#1a2e23; margin-bottom:4px;">Your name</label>
-            <input id="ct-name" type="text" maxlength="120" style="width:100%; padding:10px; border:1px solid #c9dccf; border-radius:8px; margin-bottom:12px; font-size:14px; background:#fff; color:#1a2e23; box-sizing:border-box;">
-            <label style="display:block; font-size:13px; font-weight:700; color:#1a2e23; margin-bottom:4px;">Your email or WhatsApp number *</label>
-            <input id="ct-contact" type="text" maxlength="200" style="width:100%; padding:10px; border:1px solid #c9dccf; border-radius:8px; margin-bottom:12px; font-size:14px; background:#fff; color:#1a2e23; box-sizing:border-box;">
-            <label style="display:block; font-size:13px; font-weight:700; color:#1a2e23; margin-bottom:4px;">Message (optional)</label>
-            <textarea id="ct-message" rows="3" maxlength="2000" style="width:100%; padding:10px; border:1px solid #c9dccf; border-radius:8px; margin-bottom:12px; font-size:14px; background:#fff; color:#1a2e23; box-sizing:border-box; font-family:inherit;"></textarea>
+            <label style="display:block; font-size:13px; font-weight:700; color:#102356; margin-bottom:4px;">Your name</label>
+            <input id="ct-name" type="text" maxlength="120" style="width:100%; padding:10px; border:1px solid #c9dccf; border-radius:8px; margin-bottom:12px; font-size:14px; background:#fff; color:#102356; box-sizing:border-box;">
+            <label style="display:block; font-size:13px; font-weight:700; color:#102356; margin-bottom:4px;">Your email or WhatsApp number *</label>
+            <input id="ct-contact" type="text" maxlength="200" style="width:100%; padding:10px; border:1px solid #c9dccf; border-radius:8px; margin-bottom:12px; font-size:14px; background:#fff; color:#102356; box-sizing:border-box;">
+            <label style="display:block; font-size:13px; font-weight:700; color:#102356; margin-bottom:4px;">Message (optional)</label>
+            <textarea id="ct-message" rows="3" maxlength="2000" style="width:100%; padding:10px; border:1px solid #c9dccf; border-radius:8px; margin-bottom:12px; font-size:14px; background:#fff; color:#102356; box-sizing:border-box; font-family:inherit;"></textarea>
             <input id="ct-website" type="text" tabindex="-1" autocomplete="off" style="position:absolute; left:-9999px; height:0; width:0; opacity:0;" aria-hidden="true">
-            <button type="button" onclick="submitContact()" style="width:100%; padding:13px; background:#1f5e43; color:#ffffff; border:none; border-radius:8px; font-size:15px; font-weight:800; cursor:pointer;">Send</button>
-            <p id="ct-status" style="font-size:13px; margin-top:10px; text-align:center; min-height:18px; color:#1f5e43;"></p>
+            <button type="button" onclick="submitContact()" style="width:100%; padding:13px; background:#102356; color:#ffffff; border:none; border-radius:8px; font-size:15px; font-weight:800; cursor:pointer;">Send</button>
+            <p id="ct-status" style="font-size:13px; margin-top:10px; text-align:center; min-height:18px; color:#084425;"></p>
           </div>
         </div>
       </section>
@@ -842,6 +898,17 @@
           <span class="stat-number" id="total-clicks">0</span>
         </div>
       </div>
+      <div class="sidebar-card ps-card">
+        <h3>Problems Naijy solves</h3>
+        <ul class="ps-list">
+          <li><a href="gomentwatch.html">Bad roads and failing services have nowhere public to be reported.</a></li>
+          <li><a href="safenation.html">People cannot quickly warn their community about danger.</a></li>
+          <li><a href="electconnect.html">Election information is hard to trust and problems go unrecorded.</a></li>
+          <li><a href="youthemploy.html">Young people struggle to find jobs and skills.</a></li>
+          <li><a href="tradecentre.html">Small traders and farmers cannot reach buyers.</a></li>
+          <li><a href="#categories">Too many sites and logins. One Naijy account works on all 117 platforms.</a></li>
+        </ul>
+      </div>
       <div class="sidebar-card">
         <h3>Quick Actions</h3>
         <ul class="quick-links">
@@ -855,6 +922,80 @@
 
   </div><!-- end main-layout -->
 
+  <!-- FEATURED SITES (leaves Naijy out; list lives in featured-sites.js) -->
+  <section id="featured">
+    <div class="fs-head">
+      <h2>Featured Sites</h2>
+      <p>Other sites you may find useful. Each one is separate and stands on its own.</p>
+    </div>
+    <div data-featured-sites data-current="naijy" data-mode="panel"></div>
+  </section>
+
+  <!-- PARTNERS (asks for partners so partner logos can be placed here) -->
+  <section id="partners">
+    <h2>Want your logo here?</h2>
+    <p>Partner logos are shown in this space, so everyone who visits Naijy can see them. If your organisation would like to be seen, become a partner. Partner email: <a href="mailto:digvessel@gmail.com" style="color:#084425; font-weight:700;">digvessel@gmail.com</a>.</p>
+    <div class="np-slots">
+      <a class="np-slot" href="partner.html">Your logo here</a>
+      <a class="np-slot" href="partner.html">Your logo here</a>
+      <a class="np-slot" href="partner.html">Your logo here</a>
+      <a class="np-slot" href="partner.html">Your logo here</a>
+    </div>
+    <div class="np-actions">
+      <a class="np-btn one" href="partner.html">Become a partner</a>
+      <a class="np-btn two" href="#contact" onclick="var k=document.getElementById('ct-kind');if(k){k.value='partner';}">Talk to us</a>
+    </div>
+  </section>
+
+  <!-- HOW I EARN -->
+  <section id="how-i-earn" class="he-section">
+    <div class="he-wrap">
+      <h2>How I Earn</h2>
+      <p class="he-lead">Naijy is free to use. Here is plainly how I plan to pay for it, and when each way switches on.</p>
+      <div class="he-stages">
+        <div class="he-stage now"><span class="he-n">1</span><b>Launch</b><small>0 to 99 members</small><p>Everything is free. Partners are welcome.</p><em>We are here</em></div>
+        <div class="he-stage"><span class="he-n">2</span><b>First users</b><small>100 or more members</small><p>Partner logos and sponsor slots open.</p></div>
+        <div class="he-stage"><span class="he-n">3</span><b>Proven value</b><small>1,000 or more members</small><p>Boosted listings and seller plans.</p></div>
+        <div class="he-stage"><span class="he-n">4</span><b>Established</b><small>10,000 or more members</small><p>A small fee on protected payments, and dashboards for organisations.</p></div>
+      </div>
+      <details class="he-d" open>
+        <summary>What stays free forever</summary>
+        <p>Browsing every platform. Posting reports, listings and stories. Your account and profile. Reading news and updates. Warning your community on SafeNation. Reporting problems on GomentWatch and ElectConnect.</p>
+      </details>
+      <details class="he-d">
+        <summary>How I earn</summary>
+        <ul>
+          <li><b>Partner logo slots.</b> Organisations place their logo on this page.</li>
+          <li><b>Sponsored platform sections.</b> A sponsor's name on one platform for a set time.</li>
+          <li><b>Boosted listings.</b> Sellers pay to be shown first. A first listing is always free.</li>
+          <li><b>Seller plans.</b> More listings and a trusted-seller badge for businesses.</li>
+          <li><b>Protected payments.</b> A small fee, only when a protected deal is completed.</li>
+          <li><b>Organisation dashboards.</b> Governments, NGOs and companies pay for dashboards and reports.</li>
+        </ul>
+      </details>
+      <details class="he-d">
+        <summary>When each way switches on</summary>
+        <p>Nothing is switched on early. At 100 members: partner logos and sponsor slots. At 1,000 members: boosted listings and seller plans. At 10,000 members: the protected payments fee and organisation dashboards. Until then, those parts stay free.</p>
+      </details>
+      <details class="he-d">
+        <summary>My promises</summary>
+        <ul>
+          <li>The core of Naijy stays free.</li>
+          <li>I will never sell your personal details.</li>
+          <li>You will always see the price before you pay. No hidden charges.</li>
+          <li>Money can never buy a better report. Reports on government and elections are never for sale.</li>
+          <li>Partners and sponsors are always shown clearly as partners and sponsors.</li>
+        </ul>
+      </details>
+      <details class="he-d">
+        <summary>Who runs this site</summary>
+        <p>Naijy is run by Digvessel Digital Technology. For questions, partnerships or sponsorship, write to <a href="mailto:digvessel@gmail.com">digvessel@gmail.com</a>.</p>
+      </details>
+    </div>
+  </section>
+
+
+
   <!-- FOOTER -->
   <footer class="footer">
     <div class="footer-container">
@@ -863,7 +1004,9 @@
         A Unified national and global digital infrastructure · Naijy · LessBlues · Yankey · Samba · and more
       </p>
       <div class="nj-share" data-theme="dark"></div>
-      <p class="footer-copy">Naijy — a business of Youyesye Ltd. © 2026. All rights reserved.</p>
+      <p class="footer-copy">© 2026 Digvessel Digital Technology. All rights reserved.</p>
+      <p class="footer-copy">A digital platform owned and developed by Digvessel Digital Technology.</p>
+      <p class="footer-copy" style="margin-top:8px;"><a href="mailto:digvessel@gmail.com" style="color:#c5e3b5; font-weight:700;">digvessel@gmail.com</a> &nbsp;|&nbsp; <a href="#contact" style="color:#c5e3b5;">Contact</a> &nbsp;|&nbsp; <a href="#partners" style="color:#c5e3b5;">Partners</a> &nbsp;|&nbsp; <a href="#how-i-earn" style="color:#c5e3b5;">How I Earn</a> &nbsp;|&nbsp; <a href="workspace.html" style="color:#c5e3b5;">My Workspace</a></p>
     </div>
   </footer>
 
@@ -1058,7 +1201,7 @@
       var contact = (document.getElementById("ct-contact").value||"").trim();
       if (document.getElementById("ct-website").value) { return; } // spam trap
       if (!contact) { st.style.color="#b3261e"; st.innerText="Please enter your email or WhatsApp number."; return; }
-      st.style.color="#1f5e43"; st.innerText="Sending...";
+      st.style.color="#084425"; st.innerText="Sending...";
       fetch("https://klrbowhzkaojkqsbtoeu.supabase.co/rest/v1/site_messages", {
         method:"POST",
         headers:{
@@ -1076,16 +1219,18 @@
         })
       }).then(function(r){
         if (r.ok) {
-          st.style.color="#1f5e43";
+          st.style.color="#084425";
           st.innerText="Thank you. We have your details and will reach out soon.";
           document.getElementById("ct-name").value="";
           document.getElementById("ct-contact").value="";
           document.getElementById("ct-message").value="";
+          if (window.NaijyWorkspace) { window.NaijyWorkspace.save(); } // the message was sent, so its saved draft goes away
         } else { st.style.color="#b3261e"; st.innerText="Could not send. Please try again."; }
       }).catch(function(){ st.style.color="#b3261e"; st.innerText="Could not send. Please check your connection."; });
     }
   </script>
   <script src="naijy-analytics.js" defer></script>
+  <script src="featured-sites.js" defer></script>
 
 
   <script>
@@ -1131,5 +1276,7 @@
     }
   })();
   </script>
+  <script src="naijy-assistant.js" defer></script>
+  <script src="naijy-workspace.js" defer></script>
 </body>
 </html>
