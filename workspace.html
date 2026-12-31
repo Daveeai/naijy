@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>My Workspace | Naijy</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#102356;background:linear-gradient(160deg,#e6ebf6 0%,#e6f1e4 100%);min-height:100vh}
+  main{max-width:860px;margin:0 auto;padding:22px 14px 50px}
+  h1{margin:0 0 6px;font-size:28px;color:#102356}
+  .lead{margin:0 0 16px;font-size:15px;line-height:1.55;color:#34415f}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+  @media(max-width:640px){.facts{grid-template-columns:1fr}}
+  .fact{background:#ffffff;border:1px solid #cfd8ec;border-top:4px solid #5b9553;border-radius:12px;padding:12px;font-size:13.5px;line-height:1.45}
+  .fact b{display:block;color:#084425;margin-bottom:3px}
+  .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+  .pill{font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;background:#d9efd5;color:#084425;border:1px solid #9fcb97}
+  .pill.off{background:#fff1c9;color:#6a4b00;border-color:#e6c76a}
+  .btn{display:inline-block;border:none;cursor:pointer;font-family:inherit;font-size:13px;font-weight:700;padding:9px 16px;border-radius:999px;background:#102356;color:#ffffff;text-decoration:none}
+  .btn:hover{background:#084425}
+  .btn.light{background:#ffffff;color:#102356;border:1px solid #b9c5e2}
+  .card{background:#ffffff;border:1px solid #cfd8ec;border-left:6px solid #5b9553;border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(16,35,86,.08)}
+  .card h3{margin:0 0 4px;font-size:16px;color:#102356}
+  .meta{font-size:12px;color:#34415f;margin-bottom:8px}
+  .chip{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;background:#e6ebf6;color:#102356;margin-right:6px}
+  .prev{font-size:13px;color:#34415f;line-height:1.5;margin-bottom:10px;word-break:break-word}
+  .empty{background:#ffffff;border:1px dashed #9fb0d8;border-radius:12px;padding:26px;text-align:center;font-size:14px;line-height:1.6;color:#34415f}
+  .empty a{color:#084425;font-weight:700}
+</style>
+<script src="naijy-nav.js"></script>
+</head>
+<body>
+<main>
+  <h1>My Workspace</h1>
+  <p class="lead">Start something on any Naijy platform, leave it, and come back later. Everything you did not finish is kept here.</p>
+  <div class="facts">
+    <div class="fact"><b>Saves by itself</b>Your work is saved as you type. There is nothing to press.</div>
+    <div class="fact"><b>Private to you</b>It stays on this device. Nothing is shared until you press Post on the page.</div>
+    <div class="fact"><b>Works offline</b>You can open this page and your saved work without internet.</div>
+  </div>
+  <div class="bar">
+    <span id="net" class="pill">Online</span>
+    <span id="count" class="pill off">0 saved</span>
+    <button class="btn light" id="backup" type="button">Download a backup</button>
+    <button class="btn light" id="wipe" type="button">Delete all</button>
+  </div>
+  <div id="list"></div>
+</main>
+<script>
+(function () {
+  var KEY = "naijy_workspace_v1";
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || { drafts: {} }; } catch (e) { return { drafts: {} }; } }
+  function store(db) { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) {} }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function ago(ts) {
+    var s = Math.round((Date.now() - ts) / 1000);
+    if (s < 90) return "a moment ago";
+    if (s < 3600) return Math.round(s / 60) + " minutes ago";
+    if (s < 86400) return Math.round(s / 3600) + " hours ago";
+    return Math.round(s / 86400) + " days ago";
+  }
+  function render() {
+    var db = load(), paths = Object.keys(db.drafts).sort(function (a, b) { return db.drafts[b].updated - db.drafts[a].updated; });
+    var list = document.getElementById("list"); list.innerHTML = "";
+    document.getElementById("count").textContent = paths.length + " saved";
+    if (!paths.length) {
+      var e = el("div", "empty");
+      e.appendChild(document.createTextNode("Nothing saved yet. When you start filling in a form on any platform and leave it, it will appear here. "));
+      var a = el("a", null, "Browse the platforms"); a.href = "directory.html"; e.appendChild(a);
+      list.appendChild(e); return;
+    }
+    paths.forEach(function (p) {
+      var d = db.drafts[p], c = el("div", "card");
+      c.appendChild(el("h3", null, d.title || d.page));
+      var m = el("div", "meta"); m.appendChild(el("span", "chip", d.page)); m.appendChild(document.createTextNode("Saved " + ago(d.updated)));
+      c.appendChild(m);
+      var vals = Object.keys(d.fields || {}).map(function (k) { return d.fields[k]; }).filter(function (v) { return v && String(v).trim().length > 1; }).slice(0, 3)
+        .map(function (v) { return String(v).slice(0, 70); });
+      if (vals.length) c.appendChild(el("div", "prev", vals.join("  \u2022  ")));
+      var go = el("a", "btn", "Continue"); go.href = (d.url || p) + "?resume=1"; c.appendChild(go);
+      c.appendChild(document.createTextNode(" "));
+      var del = el("button", "btn light", "Delete"); del.type = "button";
+      del.onclick = function () { var x = load(); delete x.drafts[p]; store(x); render(); };
+      c.appendChild(del); list.appendChild(c);
+    });
+  }
+  document.getElementById("wipe").onclick = function () { if (confirm("Delete all saved work on this device?")) { store({ drafts: {} }); render(); } };
+  document.getElementById("backup").onclick = function () {
+    var blob = new Blob([JSON.stringify(load(), null, 2)], { type: "application/json" });
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "naijy-workspace-backup.json";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  };
+  function net() { var n = document.getElementById("net"); var on = navigator.onLine !== false; n.textContent = on ? "Online" : "Offline. Your work is still here"; n.className = "pill" + (on ? "" : " off"); }
+  window.addEventListener("online", net); window.addEventListener("offline", net);
+  net(); render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Founder's Compass | Naijy</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#102356;background:linear-gradient(160deg,#e6ebf6 0%,#e6f1e4 100%);min-height:100vh}
+  header{background:#ffffff;border-bottom:3px solid #5b9553;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  header img{height:36px;width:auto}
+  header .t{font-size:18px;font-weight:800;color:#102356}
+  header .s{font-size:12px;color:#34415f}
+  header a.back{margin-left:auto;font-size:13px;font-weight:700;color:#ffffff;background:#102356;padding:8px 14px;border-radius:999px;text-decoration:none}
+  main{max-width:980px;margin:0 auto;padding:18px 14px 60px}
+  .box{background:#ffffff;border:1px solid #cfd8ec;border-radius:14px;padding:18px;box-shadow:0 2px 8px rgba(16,35,86,.08);margin-bottom:14px}
+  .gate{text-align:center;padding:36px 18px}
+  .gate h2{margin:0 0 8px;font-size:22px}
+  .gate p{margin:0 0 16px;font-size:14px;color:#34415f;line-height:1.5}
+  .btn{display:inline-block;border:none;cursor:pointer;font-family:inherit;font-size:14px;font-weight:700;padding:10px 18px;border-radius:999px;background:#102356;color:#ffffff;text-decoration:none}
+  .btn:hover{background:#084425}
+  .btn.small{font-size:12px;padding:6px 12px}
+  .btn.light{background:#e6ebf6;color:#102356;border:1px solid #b9c5e2}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+  @media(max-width:700px){.cards{grid-template-columns:repeat(2,1fr)}}
+  .card{background:#ffffff;border:1px solid #cfd8ec;border-top:4px solid #5b9553;border-radius:12px;padding:12px;text-align:center}
+  .card b{display:block;font-size:26px;color:#084425}
+  .card span{font-size:12px;color:#34415f}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .tab{border:1px solid #b9c5e2;background:#ffffff;color:#102356;font-weight:700;font-size:13px;padding:9px 16px;border-radius:999px;cursor:pointer;font-family:inherit}
+  .tab.on{background:#102356;color:#ffffff;border-color:#102356}
+  h3.grp{margin:16px 0 8px;font-size:15px;color:#084425}
+  .row{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #e3e8f4}
+  .row:last-child{border-bottom:none}
+  .when{min-width:86px;font-size:12px;font-weight:700;color:#34415f}
+  .what{flex:1}
+  .what .ti{font-size:14px;font-weight:700;color:#102356}
+  .what .no{font-size:12.5px;color:#34415f;margin-top:2px;line-height:1.4}
+  .chip{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#e6ebf6;color:#102356;margin-top:4px}
+  .badge{display:inline-block;font-size:11px;font-weight:800;padding:5px 11px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font-family:inherit}
+  .b-todo,.b-off{background:#e6ebf6;color:#102356;border-color:#b9c5e2}
+  .b-doing,.b-ready{background:#fff1c9;color:#6a4b00;border-color:#e6c76a}
+  .b-done,.b-on{background:#d9efd5;color:#084425;border-color:#9fcb97}
+  button.badge{cursor:pointer}
+  .bar{height:10px;background:#e3e8f4;border-radius:999px;overflow:hidden;margin:4px 0 8px}
+  .bar i{display:block;height:100%;background:#5b9553}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{text-align:left;color:#34415f;font-size:12px;padding:6px 6px;border-bottom:2px solid #cfd8ec}
+  td{padding:9px 6px;border-bottom:1px solid #e3e8f4;vertical-align:top}
+  .scroll{overflow-x:auto}
+  form.add{display:grid;grid-template-columns:140px 1fr;gap:8px;margin-top:10px}
+  form.add input,form.add select{padding:9px;border:1px solid #b9c5e2;border-radius:8px;font-size:13px;font-family:inherit;color:#102356;background:#ffffff}
+  form.add .full{grid-column:1 / -1}
+  @media(max-width:600px){form.add{grid-template-columns:1fr}}
+  .note{font-size:12px;color:#34415f;line-height:1.5}
+  .err{color:#b3261e;font-size:13px}
+</style>
+<script src="auth.js" defer></script>
+</head>
+<body>
+<header>
+  <img src="logo-clear.png" alt="Naijy">
+  <div><div class="t">Founder's Compass</div><div class="s">Private. Only the founder and approved sub-admins can see this page.</div></div>
+  <a class="back" href="index.html">Back to Naijy</a>
+</header>
+<main>
+  <div id="gate" class="box gate"><h2>Checking your access...</h2><p>One moment.</p></div>
+  <div id="app" style="display:none">
+    <div class="cards">
+      <div class="card"><b id="c-members">-</b><span>Members now</span></div>
+      <div class="card"><b id="c-open">0</b><span>Jobs still to do</span></div>
+      <div class="card"><b id="c-done">0</b><span>Jobs done</span></div>
+      <div class="card"><b id="c-stage">-</b><span>Money Stage now</span></div>
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <div class="box" id="panel"></div>
+  </div>
+</main>
+
+<script>
+(function () {
+  var ADMIN_UI_EMAIL = "digvessel@gmail.com"; // only decides which buttons show; the database enforces who can really change things
+  var STAGES = { 1: "Launch", 2: "First users", 3: "Proven value", 4: "Established" };
+  var state = { items: [], money: [], viewers: [], members: null, isAdmin: false, tab: "date", booted: false };
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function fmtDate(d) {
+    if (!d) return "No date";
+    var x = new Date(d + "T00:00:00");
+    return x.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  }
+  function monthLabel(d) {
+    if (!d) return "No date";
+    return new Date(d + "T00:00:00").toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+  }
+
+  function showGate(kind, extra) {
+    $("app").style.display = "none";
+    var g = $("gate"); g.style.display = ""; g.innerHTML = "";
+    var h = el("h2"), p = el("p");
+    if (kind === "signin") {
+      h.textContent = "Sign in to continue";
+      p.textContent = "This page is for the founder and approved sub-admins. Sign in with your Naijy account.";
+      g.appendChild(h); g.appendChild(p);
+      var b = el("button", "btn", "Sign in"); b.type = "button";
+      b.onclick = function () { if (typeof showAuthModal === "function") showAuthModal(); };
+      g.appendChild(b);
+    } else if (kind === "denied") {
+      h.textContent = "This page is private";
+      p.textContent = "You are signed in as " + (extra || "") + ", but this account is not approved to see the Founder's Compass.";
+      g.appendChild(h); g.appendChild(p);
+    } else {
+      h.textContent = "Could not open the Compass";
+      p.textContent = "Please check that naijy_compass_setup.sql has been run in Supabase. " + (extra || "");
+      g.appendChild(h); g.appendChild(p);
+    }
+  }
+
+  function boot() {
+    if (state.booted) return;
+    waitForSb(function () {
+      sb.auth.getSession().then(function (res) {
+        var s = res && res.data && res.data.session;
+        if (!s || !s.user) { showGate("signin"); return; }
+        sb.rpc("is_compass_viewer").then(function (r) {
+          if (r.error) { showGate("error", r.error.message); return; }
+          if (r.data !== true) { showGate("denied", s.user.email); return; }
+          state.booted = true;
+          state.isAdmin = (s.user.email || "").toLowerCase() === ADMIN_UI_EMAIL;
+          $("gate").style.display = "none"; $("app").style.display = "";
+          loadAll();
+        });
+      });
+    });
+  }
+
+  function loadAll() {
+    return Promise.all([
+      sb.from("compass_items").select("*").order("due_date", { ascending: true }),
+      sb.from("compass_money").select("*").order("stage", { ascending: true }).order("starts_at_users", { ascending: true }),
+      state.isAdmin ? sb.from("compass_viewers").select("*").order("added_at", { ascending: true }) : Promise.resolve({ data: [] }),
+      sb.from("users").select("user_id", { count: "exact", head: true })
+    ]).then(function (r) {
+      state.items = (r[0] && r[0].data) || [];
+      state.money = (r[1] && r[1].data) || [];
+      state.viewers = (r[2] && r[2].data) || [];
+      state.members = (r[3] && typeof r[3].count === "number") ? r[3].count : null;
+      render();
+    });
+  }
+
+  function moneyStatus(m) {
+    if (m.status === "on") return "on";
+    if (state.members != null && state.members >= m.starts_at_users) return "ready";
+    return "off";
+  }
+  function currentStage() {
+    var best = 1;
+    state.money.forEach(function (m) {
+      if (state.members != null && state.members >= m.starts_at_users && m.stage > best) best = m.stage;
+    });
+    return best;
+  }
+
+  function render() {
+    var done = state.items.filter(function (i) { return i.status === "done"; }).length;
+    $("c-members").textContent = state.members == null ? "-" : state.members;
+    $("c-open").textContent = state.items.length - done;
+    $("c-done").textContent = done;
+    $("c-stage").textContent = STAGES[currentStage()];
+
+    var tabs = [["date", "By date"], ["milestone", "By milestone"], ["money", "Money Stage"]];
+    if (state.isAdmin) tabs.push(["viewers", "Viewers"]);
+    var t = $("tabs"); t.innerHTML = "";
+    tabs.forEach(function (x) {
+      var b = el("button", "tab" + (state.tab === x[0] ? " on" : ""), x[1]); b.type = "button";
+      b.onclick = function () { state.tab = x[0]; render(); };
+      t.appendChild(b);
+    });
+    var p = $("panel"); p.innerHTML = "";
+    if (state.tab === "date") renderDate(p);
+    else if (state.tab === "milestone") renderMilestone(p);
+    else if (state.tab === "money") renderMoney(p);
+    else renderViewers(p);
+  }
+
+  function statusControl(item) {
+    var label = { todo: "To do", doing: "Doing", done: "Done" }[item.status] || item.status;
+    if (!state.isAdmin) return el("span", "badge b-" + item.status, label);
+    var b = el("button", "badge b-" + item.status, label); b.type = "button"; b.title = "Click to change";
+    b.onclick = function () {
+      var next = { todo: "doing", doing: "done", done: "todo" }[item.status];
+      sb.from("compass_items").update({ status: next }).eq("id", item.id).then(loadAll);
+    };
+    return b;
+  }
+
+  function itemRow(item, showDate) {
+    var r = el("div", "row");
+    r.appendChild(el("div", "when", showDate ? fmtDate(item.due_date) : ""));
+    var w = el("div", "what");
+    w.appendChild(el("div", "ti", item.title));
+    if (item.notes) w.appendChild(el("div", "no", item.notes));
+    w.appendChild(el("span", "chip", item.milestone));
+    r.appendChild(w); r.appendChild(statusControl(item));
+    return r;
+  }
+
+  function renderDate(p) {
+    var sorted = state.items.slice().sort(function (a, b) { return String(a.due_date || "9999").localeCompare(String(b.due_date || "9999")); });
+    var last = null;
+    sorted.forEach(function (i) {
+      var m = monthLabel(i.due_date);
+      if (m !== last) { p.appendChild(el("h3", "grp", m)); last = m; }
+      p.appendChild(itemRow(i, true));
+    });
+    if (!sorted.length) p.appendChild(el("p", "note", "Nothing here yet."));
+    addForm(p);
+  }
+
+  function renderMilestone(p) {
+    var groups = {}, order = [];
+    state.items.forEach(function (i) { if (!groups[i.milestone]) { groups[i.milestone] = []; order.push(i.milestone); } groups[i.milestone].push(i); });
+    order.forEach(function (m) {
+      var arr = groups[m], d = arr.filter(function (x) { return x.status === "done"; }).length;
+      p.appendChild(el("h3", "grp", m + "  (" + d + " of " + arr.length + " done)"));
+      var bar = el("div", "bar"), fill = el("i"); fill.style.width = Math.round(100 * d / arr.length) + "%"; bar.appendChild(fill);
+      p.appendChild(bar);
+      arr.sort(function (a, b) { return String(a.due_date || "9999").localeCompare(String(b.due_date || "9999")); })
+         .forEach(function (i) { p.appendChild(itemRow(i, true)); });
+    });
+    if (!order.length) p.appendChild(el("p", "note", "Nothing here yet."));
+    addForm(p);
+  }
+
+  function renderMoney(p) {
+    p.appendChild(el("p", "note", "Each way of earning has a Money Stage. OFF = too early. READY = enough members, time to switch it on. ON = switched on. Members now: " + (state.members == null ? "unknown" : state.members) + "."));
+    var wrap = el("div", "scroll"), tb = el("table");
+    var head = el("tr");
+    ["Way of earning", "Stage", "Starts at", "Status", "What it is", ""].forEach(function (h) { head.appendChild(el("th", null, h)); });
+    tb.appendChild(head);
+    state.money.forEach(function (m) {
+      var tr = el("tr"), st = moneyStatus(m);
+      tr.appendChild(el("td", null, m.stream));
+      tr.appendChild(el("td", null, m.stage + ". " + STAGES[m.stage]));
+      tr.appendChild(el("td", null, m.starts_at_users + " members"));
+      var s = el("td"); s.appendChild(el("span", "badge b-" + st, st.toUpperCase())); tr.appendChild(s);
+      tr.appendChild(el("td", null, m.note || ""));
+      var a = el("td");
+      if (state.isAdmin) {
+        var b = el("button", "btn small light", m.status === "on" ? "Switch off" : "Switch on"); b.type = "button";
+        b.onclick = function () { sb.from("compass_money").update({ status: m.status === "on" ? "off" : "on" }).eq("id", m.id).then(loadAll); };
+        a.appendChild(b);
+      }
+      tr.appendChild(a); tb.appendChild(tr);
+    });
+    wrap.appendChild(tb); p.appendChild(wrap);
+  }
+
+  function renderViewers(p) {
+    p.appendChild(el("p", "note", "You can always see this page. Add the email of each sub-admin you approve. They must sign in to Naijy with that same email."));
+    state.viewers.forEach(function (v) {
+      var r = el("div", "row"); r.appendChild(el("div", "what", v.email));
+      var b = el("button", "btn small light", "Remove"); b.type = "button";
+      b.onclick = function () { sb.from("compass_viewers").delete().eq("email", v.email).then(loadAll); };
+      r.appendChild(b); p.appendChild(r);
+    });
+    if (!state.viewers.length) p.appendChild(el("p", "note", "No sub-admins approved yet."));
+    var f = el("form", "add");
+    var i = el("input"); i.type = "email"; i.placeholder = "sub-admin@email.com"; i.className = "full"; i.required = true;
+    var b2 = el("button", "btn full", "Approve this email"); b2.type = "submit";
+    f.appendChild(i); f.appendChild(b2);
+    f.onsubmit = function (e) {
+      e.preventDefault();
+      sb.from("compass_viewers").insert([{ email: i.value.trim().toLowerCase() }]).then(function () { i.value = ""; loadAll(); });
+    };
+    p.appendChild(f);
+  }
+
+  function addForm(p) {
+    if (!state.isAdmin) return;
+    p.appendChild(el("h3", "grp", "Add a job"));
+    var f = el("form", "add");
+    var d = el("input"); d.type = "date";
+    var m = el("input"); m.type = "text"; m.placeholder = "Milestone (for example: Go live)"; m.required = true;
+    var t = el("input"); t.type = "text"; t.placeholder = "What needs to be done"; t.required = true; t.className = "full";
+    var n = el("input"); n.type = "text"; n.placeholder = "Notes (optional)"; n.className = "full";
+    var b = el("button", "btn full", "Add to the Compass"); b.type = "submit";
+    [d, m, t, n, b].forEach(function (x) { f.appendChild(x); });
+    f.onsubmit = function (e) {
+      e.preventDefault();
+      sb.from("compass_items").insert([{ due_date: d.value || null, milestone: m.value.trim(), title: t.value.trim(), notes: n.value.trim() || null }]).then(loadAll);
+    };
+    p.appendChild(f);
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    boot();
+    setInterval(function () { if (!state.booted && typeof naijyUser !== "undefined" && naijyUser) boot(); }, 1200);
+  });
+})();
+</script>
+</body>
+</html>
